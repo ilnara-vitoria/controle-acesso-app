@@ -1,0 +1,70 @@
+classDiagram
+
+    class Usuario {
+        +Long id
+        +String nome
+        +String email
+        +String senhaHash
+        +Perfil perfil
+        +Boolean ativo
+        +LocalDateTime criadoEm
+    }
+
+    class Perfil {
+        <<enumeration>>
+        ADMIN
+        OPERADOR
+    }
+
+    class Visitante {
+        +Long id
+        +String nome
+        +String documento
+        +String telefone
+        +String empresa
+        +Boolean ativo
+        +LocalDateTime criadoEm
+    }
+
+    class Setor {
+        +Long id
+        +String nome
+        +String sigla
+        +Boolean ativo
+    }
+
+    class MotivoVisita {
+        +Long id
+        +String descricao
+        +Boolean ativo
+    }
+
+    class RegistroAcesso {
+        +Long id
+        +LocalDateTime entrada
+        +LocalDateTime saida
+        +StatusAcesso status
+        +String observacao
+    }
+
+    class StatusAcesso {
+        <<enumeration>>
+        EM_ABERTO
+        FINALIZADO
+        CANCELADO
+    }
+
+    class Auditoria {
+        +Long id
+        +String acao
+        +String entidade
+        +Long entidadeId
+        +LocalDateTime dataHora
+    }
+
+    RegistroAcesso --> Visitante
+    RegistroAcesso --> Setor : setorDestino
+    RegistroAcesso --> MotivoVisita
+    RegistroAcesso --> Usuario : registradoPor
+
+    Auditoria --> Usuario
